@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,8 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research Facilities | UND GLIDE Lab</title>
 <meta name="description" content="Software, equipment, and fabrication resources at UND GLIDE Lab.">
+
 <link rel="stylesheet" href="css/style.css">
+
 <style>
+
   .software-list {
     display: flex;
     flex-wrap: wrap;
@@ -14,34 +18,155 @@
     justify-content: center;
     margin-top: 16px;
   }
+
   .software-list .tag {
     font-size: 0.95rem;
     padding: 8px 16px;
   }
+
   .facility-block {
     max-width: 900px;
     margin: 0 auto 50px;
     text-align: center;
   }
+
   .facility-block p {
     font-size: 1.02rem;
     line-height: 1.7;
     opacity: 0.9;
   }
+
   .facility-block a {
     color: var(--primary, #009A44);
     font-weight: 600;
   }
-  .facility-block a:hover { text-decoration: underline; }
+
+  .facility-block a:hover {
+    text-decoration: underline;
+  }
+
+  /* =========================================
+     PIC Characterization Equipment Gallery
+  ========================================= */
+
+  .characterization-block {
+    max-width: 1200px;
+  }
+
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .equipment-card {
+    background: var(--card-bg, transparent);
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .equipment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .equipment-image {
+    width: 100%;
+    height: 210px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .equipment-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .equipment-info {
+    padding: 18px 12px;
+    border-top: 1px solid var(--border, #d1d5db);
+    flex: 1;
+  }
+
+  .equipment-info h3 {
+    color: var(--primary, #009A44);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 8px;
+  }
+
+  .equipment-info .model {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin: 0 0 8px;
+  }
+
+  .equipment-info .description {
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.5;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .equipment-category {
+    text-align: left;
+    color: var(--primary, #009A44);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary, #009A44);
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1000px) {
+    .equipment-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 550px) {
+    .equipment-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .equipment-image {
+      height: 240px;
+    }
+  }
+
 </style>
 </head>
+
 <body>
 
 <header class="navbar">
   <div class="nav-inner">
+
     <a href="index.html" class="brand">
       <span class="brand-mark"></span> UND GLIDE Lab
     </a>
+
     <nav class="nav-links">
       <a href="index.html" data-page="index">Home</a>
       <a href="research.html" data-page="research">Research</a>
@@ -53,16 +178,29 @@
       <a href="gallery.html" data-page="gallery">Gallery</a>
       <button class="theme-toggle">🌙 Dark</button>
     </nav>
+
     <button class="nav-toggle">☰</button>
+
   </div>
 </header>
+
 
 <section class="section">
   <div class="container">
 
+    <!-- =========================================
+         1. PIC Design Software
+    ========================================= -->
+
     <div class="facility-block">
+
       <h2 class="section-title">PIC Design Software</h2>
-      <p>Simulation, layout, and system-level design tools we use for photonic integrated circuits.</p>
+
+      <p>
+        Simulation, layout, and system-level design tools we use
+        for photonic integrated circuits.
+      </p>
+
       <div class="software-list">
         <span class="tag">Ansys Lumerical</span>
         <span class="tag">Luceda IPKISS</span>
@@ -70,33 +208,449 @@
         <span class="tag">GDSFactory</span>
         <span class="tag">Python</span>
       </div>
+
     </div>
 
+
+    <!-- =========================================
+         2. PIC Fabrication
+    ========================================= -->
+
     <div class="facility-block">
+
       <h2 class="section-title">PIC Fabrication</h2>
-      <p>Device fabrication runs through multi-project wafer (MPW) foundry services and the <a href="https://arts-sciences.und.edu/research/nanofoundry/index.html">UND Nanofoundry</a>.</p>
+
+      <p>
+        Device fabrication runs through multi-project wafer (MPW)
+        foundry services and the
+        <a href="https://arts-sciences.und.edu/research/nanofoundry/index.html">
+          UND Nanofoundry
+        </a>.
+      </p>
+
     </div>
 
-    <div class="facility-block">
+
+    <!-- =========================================
+         3. PIC Characterization
+    ========================================= -->
+
+    <div class="facility-block characterization-block">
+
       <h2 class="section-title">PIC Characterization</h2>
-      <p>Photonic test &amp; characterization setup at UND. More photos coming soon.</p>
-      <div class="gallery-grid" style="margin-top:24px;">
-        <div class="gallery-item">Photo 1</div>
-        <div class="gallery-item">Photo 2</div>
-        <div class="gallery-item">Photo 3</div>
+
+      <p>
+        Our laboratory is equipped with optical sources,
+        photodetectors, fiber-optic components, electrical
+        measurement instruments, and signal conditioning equipment
+        for experimental characterization of photonic integrated
+        circuits, electro-optic devices, and photonic computing systems.
+      </p>
+
+
+      <!-- =========================================
+           CATEGORY 1: Optical Sources and Control
+      ========================================= -->
+
+      <h3 class="equipment-category">
+        Optical Sources and Control
+      </h3>
+
+      <div class="equipment-grid">
+
+        <!-- Equipment 1 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/ITC5225 Combined 2 A Laser Diode / QCL Driver and 90 W TEC Controller.jpg"
+                 alt="Thorlabs ITC5225 Laser Diode and TEC Controller"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Laser Diode and TEC Controller</h3>
+            <p class="model">Thorlabs ITC5225</p>
+            <p class="description">
+              Laser current control and temperature stabilization.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 2 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/SLD1550P-A40.jpg"
+                 alt="Thorlabs SLD1550P-A40 Superluminescent Diode"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Superluminescent Diode (SLD)</h3>
+            <p class="model">Thorlabs SLD1550P-A40</p>
+            <p class="description">
+              Broadband optical source operating near 1550 nm.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 3 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/LM14S2Universal 14-Pin Butterfly Laser Diode Mount.jpg"
+                 alt="Thorlabs LM14S2 Butterfly Laser Diode Mount"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Butterfly Laser Diode Mount</h3>
+            <p class="model">Thorlabs LM14S2</p>
+            <p class="description">
+              Universal 14-pin mount for butterfly-packaged optical sources.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 4 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/PDB450C-ACSwitchable Gain Balanced Amp. Photodetector, InGaAs, 800 - 1700 nm, AC Coupled.jpg"
+                 alt="Thorlabs PDB450C-AC Balanced Photodetector"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Balanced InGaAs Photodetector</h3>
+            <p class="model">Thorlabs PDB450C-AC</p>
+            <p class="description">
+              AC-coupled balanced optical detection with switchable gain.
+            </p>
+          </div>
+
+        </div>
+
       </div>
+
+
+      <!-- =========================================
+           CATEGORY 2: Fiber-Optic Components
+      ========================================= -->
+
+      <h3 class="equipment-category">
+        Fiber-Optic Components and Signal Control
+      </h3>
+
+      <div class="equipment-grid">
+
+        <!-- Equipment 5 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/PN1550R5A22x2 PM Coupler, 1550 ± 15 nm, 50-50 Split, ≥20 dB PER, FC%2FAPC Connectors.jpg"
+                 alt="Thorlabs PN1550R5A2 Polarization Maintaining Coupler"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Polarization-Maintaining Fiber Coupler</h3>
+            <p class="model">Thorlabs PN1550R5A2</p>
+            <p class="description">
+              2×2 optical coupler with 50:50 splitting near 1550 nm.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 6 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/VOA50-APCSM Variable Attenuator, 1310%2F1550 nm, 50 dB, In-Line, FC%2FAPC Connectors.jpg"
+                 alt="Thorlabs VOA50-APC Variable Optical Attenuator"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Variable Optical Attenuator (VOA)</h3>
+            <p class="model">Thorlabs VOA50-APC</p>
+            <p class="description">
+              Adjustable optical attenuation for fiber-based experiments.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 7 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Thorlabs FPC032.jpg"
+                 alt="Thorlabs FPC032 Fiber Polarization Controller"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Fiber Polarization Controller</h3>
+            <p class="model">Thorlabs FPC032</p>
+            <p class="description">
+              Three-paddle manual control of optical polarization.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 8 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Corning SMF-28 Ultra.jpg"
+                 alt="Corning SMF-28 Ultra Single Mode Optical Fiber"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Single-Mode Optical Fiber</h3>
+            <p class="model">Corning SMF-28 Ultra</p>
+            <p class="description">
+              Optical signal transmission and fiber delay-line applications.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+           CATEGORY 3: Electrical Instrumentation
+      ========================================= -->
+
+      <h3 class="equipment-category">
+        Electrical Test and Measurement Instruments
+      </h3>
+
+      <div class="equipment-grid">
+
+        <!-- Equipment 9 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Tektronix AFG 3021B.jpg"
+                 alt="Tektronix AFG3021B Arbitrary Function Generator"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Arbitrary Function Generator</h3>
+            <p class="model">Tektronix AFG3021B</p>
+            <p class="description">
+              Electrical waveform generation for device modulation and testing.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 10 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Tektronix TDS 2002B.jpg"
+                 alt="Tektronix TDS2002B Digital Oscilloscope"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Digital Storage Oscilloscope</h3>
+            <p class="model">Tektronix TDS2002B</p>
+            <p class="description">
+              Time-domain waveform acquisition and electrical signal analysis.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 11 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Keithley 2450 SourceMeter.jpg"
+                 alt="Keithley 2450 SourceMeter"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Source Measure Unit (SMU)</h3>
+            <p class="model">Keithley 2450 SourceMeter</p>
+            <p class="description">
+              Precision voltage and current sourcing and measurement.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 12 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Fluke 45 Dual-display benchtop multimeter.jpg"
+                 alt="Fluke 45 Dual Display Digital Multimeter"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Dual-Display Digital Multimeter</h3>
+            <p class="model">Fluke 45</p>
+            <p class="description">
+              Benchtop voltage, current, and resistance measurement.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+           CATEGORY 4: Amplifiers and Power Supply
+      ========================================= -->
+
+      <h3 class="equipment-category">
+        Signal Amplification and Power Supplies
+      </h3>
+
+      <div class="equipment-grid">
+
+        <!-- Equipment 13 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/TTi WA301.jpg"
+                 alt="Aim-TTi WA301 Wideband Waveform Amplifier"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Wideband Waveform Amplifier</h3>
+            <p class="model">Aim-TTi WA301</p>
+            <p class="description">
+              DC to 1 MHz electrical signal amplification with adjustable gain.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 14 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Thorlabs LNA2322-000.jpg"
+                 alt="Thorlabs LNA2322-000 Low Noise Amplifier"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Low-Noise Amplifier (LNA)</h3>
+            <p class="model">Thorlabs LNA2322-000</p>
+            <p class="description">
+              Electrical signal amplification for measurement applications.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 15 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/ART Tube MP.jpg"
+                 alt="ART Tube MP Microphone Preamplifier"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Microphone and Instrument Preamplifier</h3>
+            <p class="model">ART Tube MP</p>
+            <p class="description">
+              Audio signal amplification and conditioning for speech experiments.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Equipment 16 -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Tektronix CPS250.jpg"
+                 alt="Tektronix CPS250 Triple Output DC Power Supply"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Triple-Output DC Power Supply</h3>
+            <p class="model">Tektronix CPS250</p>
+            <p class="description">
+              Regulated DC power for electronic and experimental circuits.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
 
   </div>
 </section>
 
+
 <footer>
-  <p class="copyright">© 2026 UND GLIDE Lab. All rights reserved.</p>
+  <p class="copyright">
+    © 2026 UND GLIDE Lab. All rights reserved.
+  </p>
 </footer>
 
+
 <script src="js/script.js"></script>
+
 <script>
-document.querySelector('.nav-links a[data-page="facilities"]').classList.add('active');
+  document.querySelector(
+    '.nav-links a[data-page="facilities"]'
+  ).classList.add('active');
 </script>
+
 </body>
 </html>
