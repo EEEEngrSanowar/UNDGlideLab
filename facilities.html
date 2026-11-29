@@ -45,9 +45,7 @@
     text-decoration: underline;
   }
 
-  /* =========================================
-     PIC Characterization Equipment Gallery
-  ========================================= */
+  /* PIC Characterization Equipment Gallery */
 
   .characterization-block {
     max-width: 1200px;
@@ -134,17 +132,35 @@
     border-bottom: 2px solid var(--primary, #009A44);
   }
 
+  /* First row: Santec equipment */
+
+  .santec-laser {
+    grid-column: 1;
+  }
+
+  .santec-detector {
+    grid-column: 4;
+  }
+
   /* Tablet */
 
   @media (max-width: 1000px) {
+
     .equipment-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .santec-laser,
+    .santec-detector {
+      grid-column: auto;
+    }
+
   }
 
   /* Mobile */
 
   @media (max-width: 550px) {
+
     .equipment-grid {
       grid-template-columns: 1fr;
       gap: 16px;
@@ -153,6 +169,7 @@
     .equipment-image {
       height: 240px;
     }
+
   }
 
 </style>
@@ -256,9 +273,65 @@
         Optical Sources and Control
       </h3>
 
+
+      <!-- FIRST ROW: Santec Instruments -->
+
       <div class="equipment-grid">
 
-        <!-- Equipment 1: ITC5225 -->
+        <!-- Santec Tunable Laser -->
+
+        <div class="equipment-card santec-laser">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Santec Laser.jpg"
+                 alt="Santec TSL-580 High-Performance Tunable Laser"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>High-Performance Tunable Laser</h3>
+            <p class="model">Santec TSL-580</p>
+            <p class="description">
+              Precision tunable laser operating from 1480 to 1640 nm
+              for photonic device characterization.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Middle two columns intentionally empty -->
+
+
+        <!-- Santec Optical Power Meter -->
+
+        <div class="equipment-card santec-detector">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/MPM-220.jpg"
+                 alt="Santec MPM-220 Multi-Port Optical Power Meter"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Multi-Port Optical Power Meter</h3>
+            <p class="model">Santec MPM-220 / MPM-215</p>
+            <p class="description">
+              Eight-channel optical power measurement system
+              with high-dynamic-range detector modules.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SECOND ROW: Existing Optical Instruments -->
+
+      <div class="equipment-grid">
+
+        <!-- Laser Diode and TEC Controller -->
 
         <div class="equipment-card">
 
@@ -279,7 +352,7 @@
         </div>
 
 
-        <!-- Equipment 2: SLD -->
+        <!-- Superluminescent Diode -->
 
         <div class="equipment-card">
 
@@ -300,7 +373,7 @@
         </div>
 
 
-        <!-- Equipment 3: Laser Diode Mount -->
+        <!-- Butterfly Laser Diode Mount -->
 
         <div class="equipment-card">
 
@@ -321,7 +394,7 @@
         </div>
 
 
-        <!-- Equipment 4: Balanced Photodetector -->
+        <!-- Balanced Photodetector -->
 
         <div class="equipment-card">
 
@@ -354,7 +427,7 @@
 
       <div class="equipment-grid">
 
-        <!-- Equipment 5: PM Fiber Coupler -->
+        <!-- PM Fiber Coupler -->
 
         <div class="equipment-card">
 
@@ -375,7 +448,7 @@
         </div>
 
 
-        <!-- Equipment 6: Variable Optical Attenuator -->
+        <!-- Variable Optical Attenuator -->
 
         <div class="equipment-card">
 
@@ -396,7 +469,7 @@
         </div>
 
 
-        <!-- Equipment 7: Polarization Controller -->
+        <!-- Polarization Controller -->
 
         <div class="equipment-card">
 
@@ -417,7 +490,7 @@
         </div>
 
 
-        <!-- Equipment 8: Single-Mode Fiber -->
+        <!-- Single-Mode Fiber -->
 
         <div class="equipment-card">
 
@@ -450,7 +523,7 @@
 
       <div class="equipment-grid">
 
-        <!-- Equipment 9: Function Generator -->
+        <!-- Function Generator -->
 
         <div class="equipment-card">
 
@@ -471,7 +544,7 @@
         </div>
 
 
-        <!-- Equipment 10: Oscilloscope -->
+        <!-- Oscilloscope -->
 
         <div class="equipment-card">
 
@@ -492,7 +565,7 @@
         </div>
 
 
-        <!-- Equipment 11: Source Measure Unit -->
+        <!-- Source Measure Unit -->
 
         <div class="equipment-card">
 
@@ -513,7 +586,7 @@
         </div>
 
 
-        <!-- Equipment 12: Digital Multimeter -->
+        <!-- Digital Multimeter -->
 
         <div class="equipment-card">
 
@@ -546,7 +619,7 @@
 
       <div class="equipment-grid">
 
-        <!-- Equipment 13: Waveform Amplifier -->
+        <!-- Waveform Amplifier -->
 
         <div class="equipment-card">
 
@@ -567,7 +640,7 @@
         </div>
 
 
-        <!-- Equipment 14: Low-Noise Amplifier -->
+        <!-- Low-Noise Amplifier -->
 
         <div class="equipment-card">
 
@@ -588,7 +661,7 @@
         </div>
 
 
-        <!-- Equipment 15: Audio Preamplifier -->
+        <!-- Audio Preamplifier -->
 
         <div class="equipment-card">
 
@@ -609,7 +682,7 @@
         </div>
 
 
-        <!-- Equipment 16: DC Power Supply -->
+        <!-- DC Power Supply -->
 
         <div class="equipment-card">
 
