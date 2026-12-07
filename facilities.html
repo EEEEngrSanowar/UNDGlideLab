@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Research Facilities | UND GLIDE Lab</title>
+
 <meta name="description" content="Software, equipment, and fabrication resources at UND GLIDE Lab.">
 
 <link rel="stylesheet" href="css/style.css">
@@ -132,15 +133,19 @@
     border-bottom: 2px solid var(--primary, #009A44);
   }
 
-  /* First row: Santec equipment */
+  /* First Row: Three Center-Aligned Cards */
 
-.santec-laser {
-  grid-column: 2;
-}
+  .equipment-grid.featured-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 
-.santec-detector {
-  grid-column: 3;
-}
+  .featured-row > .equipment-card {
+    grid-column: span 2;
+  }
+
+  .featured-row > .equipment-card:first-child {
+    grid-column: 2 / span 2;
+  }
 
   /* Tablet */
 
@@ -150,8 +155,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .santec-laser,
-    .santec-detector {
+    .equipment-grid.featured-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-row > .equipment-card,
+    .featured-row > .equipment-card:first-child {
       grid-column: auto;
     }
 
@@ -164,6 +173,10 @@
     .equipment-grid {
       grid-template-columns: 1fr;
       gap: 16px;
+    }
+
+    .equipment-grid.featured-row {
+      grid-template-columns: 1fr;
     }
 
     .equipment-image {
@@ -274,13 +287,13 @@
       </h3>
 
 
-      <!-- FIRST ROW: Santec Instruments -->
+      <!-- FIRST ROW: THREE CENTER-ALIGNED CARDS -->
 
-      <div class="equipment-grid">
+      <div class="equipment-grid featured-row">
 
         <!-- Santec Tunable Laser -->
 
-        <div class="equipment-card santec-laser">
+        <div class="equipment-card">
 
           <div class="equipment-image">
             <img src="Images/Facilities Page/Santec Laser.jpg"
@@ -300,12 +313,9 @@
         </div>
 
 
-        <!-- Middle two columns intentionally empty -->
-
-
         <!-- Santec Optical Power Meter -->
 
-        <div class="equipment-card santec-detector">
+        <div class="equipment-card">
 
           <div class="equipment-image">
             <img src="Images/Facilities Page/MPM-220.jpg"
@@ -324,10 +334,32 @@
 
         </div>
 
+
+        <!-- Optical Table -->
+
+        <div class="equipment-card">
+
+          <div class="equipment-image">
+            <img src="Images/Facilities Page/Optical Table.jpg"
+                 alt="Optical Table"
+                 loading="lazy">
+          </div>
+
+          <div class="equipment-info">
+            <h3>Optical Table</h3>
+            <p class="model">Optical Experimental Platform</p>
+            <p class="description">
+              Stable platform for optical alignment, experimental
+              setups, and photonic device characterization.
+            </p>
+          </div>
+
+        </div>
+
       </div>
 
 
-      <!-- SECOND ROW: Existing Optical Instruments -->
+      <!-- SECOND ROW: FOUR OPTICAL INSTRUMENTS -->
 
       <div class="equipment-grid">
 
