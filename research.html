@@ -1,16 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Research | UND GLIDE Lab</title>
+
 <meta name="description" content="Research areas of UND GLIDE Lab.">
+
 <link rel="stylesheet" href="css/style.css">
 
 <style>
+
+  /* Research Section */
+
   .research-area {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto 70px;
     scroll-margin-top: 100px;
   }
@@ -30,123 +35,142 @@
     margin-bottom: 20px;
   }
 
-  /* Research-area image slider */
+
+  /* =========================================
+     Research Image Carousel
+  ========================================= */
 
   .area-slider {
     position: relative;
     width: 100%;
-    max-width: 700px;
-    aspect-ratio: 4/3;
-    margin: 0 auto 24px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
-    background: #fff;
-    border: 1px solid var(--border, #e2e8f0);
+    margin: 28px auto 24px;
   }
 
   .area-slides {
-    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
     width: 100%;
-    height: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 6px;
   }
 
+  .area-slides::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* Research Image Cards */
+
   .area-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.6s ease;
+    flex: 0 0 calc((100% - 66px) / 4);
+    min-width: 0;
+    box-sizing: border-box;
+    background: var(--card-bg, transparent);
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .area-slide:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+
+  /* Image Container */
+
+  .area-image {
+    width: 100%;
+    height: 210px;
+    background: #ffffff;
+    padding: 12px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
   }
 
-  .area-slide.active {
-    opacity: 1;
-  }
-
-  .area-slide img {
-    max-width: 100%;
-    max-height: 100%;
+  .area-image img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
   }
 
+
+  /* Image Caption */
+
   .area-slide-caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 12px 60px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.75));
-    color: #fff;
-    font-size: 0.92rem;
-    font-weight: 500;
+    padding: 16px 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
     text-align: center;
-    line-height: 1.4;
-    z-index: 1;
-    pointer-events: none;
+    border-top: 1px solid var(--border, #d1d5db);
+    opacity: 0.9;
+    flex: 1;
   }
+
+
+  /* =========================================
+     Left and Right Navigation Buttons
+  ========================================= */
 
   .area-slider-btn {
     position: absolute;
-    top: 50%;
+    top: 105px;
     transform: translateY(-50%);
-    background: rgba(0,0,0,0.4);
-    color: #fff;
-    border: none;
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    font-size: 1.4rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.75);
+    color: #ffffff;
+    font-size: 1.8rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s;
-    z-index: 3;
+    z-index: 5;
+    transition: background 0.2s ease,
+                opacity 0.2s ease;
   }
 
   .area-slider-btn:hover {
-    background: rgba(0,0,0,0.7);
+    background: var(--primary, #009A44);
   }
 
   .area-slider-btn.prev {
-    left: 12px;
+    left: 8px;
   }
 
   .area-slider-btn.next {
-    right: 12px;
+    right: 8px;
   }
 
-  .area-slider-dots {
-    position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 7px;
-    z-index: 3;
+  .area-slider-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
 
-  .area-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.5);
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    border: 1px solid rgba(0,0,0,0.2);
+  .area-slider-btn[hidden] {
+    display: none;
   }
 
-  .area-dot.active {
-    background: var(--primary, #009A44);
-    transform: scale(1.3);
-  }
+
+  /* =========================================
+     Related Publications
+  ========================================= */
 
   .area-pubs {
-    margin-top: 16px;
+    margin-top: 24px;
   }
 
   .area-pubs h4 {
@@ -172,10 +196,13 @@
     font-style: italic;
   }
 
-  /* Quick-jump navigation */
+
+  /* =========================================
+     Quick-Jump Navigation
+  ========================================= */
 
   .area-jump {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto 40px;
     display: flex;
     flex-wrap: wrap;
@@ -197,18 +224,56 @@
 
   .area-jump a:hover {
     background: var(--primary, #009A44);
-    color: #fff;
+    color: #ffffff;
   }
 
-  @media (max-width: 600px) {
 
-    .area-slider {
-      max-width: 100%;
+  /* =========================================
+     Tablet: Two Images Per Row
+  ========================================= */
+
+  @media (max-width: 1000px) {
+
+    .area-slide {
+      flex-basis: calc((100% - 22px) / 2);
+    }
+
+    .research-area .area-title {
+      font-size: 1.6rem;
+    }
+
+  }
+
+
+  /* =========================================
+     Mobile: One Image Per Row
+  ========================================= */
+
+  @media (max-width: 550px) {
+
+    .area-slides {
+      gap: 16px;
+    }
+
+    .area-slide {
+      flex-basis: 100%;
+    }
+
+    .area-image {
+      height: 240px;
+    }
+
+    .area-slider-btn {
+      top: 120px;
     }
 
     .area-slide-caption {
-      font-size: 0.82rem;
-      padding: 10px 50px;
+      font-size: 0.85rem;
+      padding: 14px 12px;
+    }
+
+    .research-area .area-title {
+      font-size: 1.4rem;
     }
 
   }
@@ -216,9 +281,16 @@
 </style>
 </head>
 
+
 <body data-page="research">
 
+
+<!-- =========================================
+     Hero Section
+========================================= -->
+
 <section class="hero" style="padding:70px 24px;">
+
   <div class="container">
 
     <h1>Research</h1>
@@ -229,13 +301,19 @@
     </p>
 
   </div>
+
 </section>
 
 
+
 <section class="section">
+
   <div class="container">
 
-    <!-- Quick jump nav -->
+
+    <!-- =========================================
+         Quick-Jump Navigation
+    ========================================= -->
 
     <nav class="area-jump">
 
@@ -255,12 +333,17 @@
         Signal Processing / Manipulation using PIC
       </a>
 
+      <a href="#devices">
+        Integrated Photonics Devices
+      </a>
+
     </nav>
 
 
-    <!-- ======================================= -->
-    <!-- 1. On-Chip Photonic AI Accelerator      -->
-    <!-- ======================================= -->
+
+    <!-- =========================================
+         1. Photonic AI Accelerator
+    ========================================= -->
 
     <div class="research-area" id="ai-accelerator">
 
@@ -270,113 +353,154 @@
 
       <!--
       <p class="area-desc">
-        We design on-chip photonic AI accelerators — neuromorphic and reservoir computing architectures on standard silicon photonics platforms — for ultra-fast, energy-efficient inference. Operating at 1550 nm with terahertz bandwidths, sub-nanosecond latency, and EM immunity, these circuits enable non-von Neumann processing of time-series, speech, and defense signals on a single manufacturable chip, spanning the architecture, device building blocks, and foundry-compatible implementation.
+        We design on-chip photonic AI accelerators — neuromorphic
+        and reservoir computing architectures on standard silicon
+        photonics platforms — for ultra-fast, energy-efficient
+        inference. Operating at 1550 nm with terahertz bandwidths,
+        sub-nanosecond latency, and EM immunity, these circuits
+        enable non-von Neumann processing of time-series, speech,
+        and defense signals on a single manufacturable chip,
+        spanning the architecture, device building blocks,
+        and foundry-compatible implementation.
       </p>
       -->
+
 
       <div class="area-slider" data-slider="ai">
 
         <div class="area-slides">
 
-          <!-- Slide 1: Experimental setup -->
 
-          <div class="area-slide active">
+          <!-- Image 1: Experimental Setup -->
 
-            <img src="Images/Research Page/reservoir4.jpg"
-                 alt="Experimental setup of reservoir computing">
+          <div class="area-slide">
+
+            <div class="area-image">
+
+              <img src="Images/Research Page/reservoir4.jpg"
+                   alt="Experimental setup of reservoir computing"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Experimental setup of reservoir computing.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 2: Photonic neuron -->
+          <!-- Image 2: Photonic Neuron -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/neuromorphic1.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/neuromorphic1.jpg"
+                   alt="Biological and photonic neuron"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Biological neuron and its photonic counterpart — synapse,
-              dendrites, soma, and axon mapped to on-chip components.
+
+              Biological neuron and its photonic counterpart —
+              synapse, dendrites, soma, and axon mapped to
+              on-chip components.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 3: Reservoir architecture -->
+          <!-- Image 3: Reservoir Architecture -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/reservoir1.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/reservoir1.jpg"
+                   alt="Integrated photonic reservoir computing architecture"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Integrated photonic time-multiplexed reservoir computing
-              architecture at 1550 nm with MZM nonlinear node and
-              delay-line feedback.
+
+              Integrated photonic time-multiplexed reservoir
+              computing architecture at 1550 nm with MZM
+              nonlinear node and delay-line feedback.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 4: NRMSE results -->
+          <!-- Image 4: NRMSE Results -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/reservoir2.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/reservoir2.jpg"
+                   alt="NARMA-10 benchmark results"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              NRMSE vs. number of virtual nodes on the NARMA-10
-              benchmark — reservoir+LR reaches 0.21, well below
-              the linear baseline.
+
+              NRMSE vs. number of virtual nodes on the
+              NARMA-10 benchmark — reservoir+LR reaches 0.21,
+              well below the linear baseline.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 5: WER results -->
+          <!-- Image 5: WER Results -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/reservoir3.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/reservoir3.jpg"
+                   alt="Spoken digit recognition results"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Word error rate on spoken digit recognition (FSDD)
-              drops to 1.5% — a six-fold improvement over the
-              linear baseline.
+
+              Word error rate on spoken digit recognition
+              (FSDD) drops to 1.5% — a six-fold improvement
+              over the linear baseline.
+
             </div>
 
           </div>
+
 
         </div>
 
+
+        <!-- Navigation Buttons -->
 
         <button class="area-slider-btn prev"
-                aria-label="Previous">‹</button>
+                type="button"
+                aria-label="Previous image"
+                hidden>‹</button>
 
         <button class="area-slider-btn next"
-                aria-label="Next">›</button>
-
-
-        <!-- Five navigation dots -->
-
-        <div class="area-slider-dots">
-
-          <span class="area-dot active" data-index="0"></span>
-          <span class="area-dot" data-index="1"></span>
-          <span class="area-dot" data-index="2"></span>
-          <span class="area-dot" data-index="3"></span>
-          <span class="area-dot" data-index="4"></span>
-
-        </div>
+                type="button"
+                aria-label="Next image"
+                hidden>›</button>
 
       </div>
+
 
 
       <!-- Related Publications -->
@@ -388,15 +512,23 @@
         <ul>
 
           <li>
+
             MJ Hossain,
-            <em>"Towards Foundry-Compatible Photonic Neuromorphic Computing: Architecture, Advances, and Implementation Challenges"</em>,
+            <em>"Towards Foundry-Compatible Photonic
+            Neuromorphic Computing: Architecture, Advances,
+            and Implementation Challenges"</em>,
             IEEE RAPID Conference, 2026.
+
           </li>
 
           <li>
+
             MS Hossain, A Al Arafat, AS Rakin, MJ Hossain,
-            <em>"Integrated Photonic Time-Multiplexed Reservoir Computing for Time Series Prediction"</em>,
-            International Conference on Artificial Intelligence Applications and Innovations, 2026.
+            <em>"Integrated Photonic Time-Multiplexed Reservoir
+            Computing for Time Series Prediction"</em>,
+            International Conference on Artificial Intelligence
+            Applications and Innovations, 2026.
+
           </li>
 
         </ul>
@@ -407,9 +539,10 @@
 
 
 
-    <!-- ======================================= -->
-    <!-- 2. Photonic Quantum Computing           -->
-    <!-- ======================================= -->
+
+    <!-- =========================================
+         2. Photonic Quantum Computing
+    ========================================= -->
 
     <div class="research-area" id="quantum">
 
@@ -417,103 +550,135 @@
         Photonic Quantum Computing
       </h2>
 
+
       <div class="area-slider" data-slider="quantum">
 
         <div class="area-slides">
 
 
-          <!-- Slide 1: New Quantum Image -->
-
-          <div class="area-slide active">
-
-            <img src="Images/Research Page/quantum5.jpg"
-                 alt="Quantum Random Number Generation using Photonic Optical Process">
-
-            <div class="area-slide-caption">
-              Quantum Random Number Generation using Photonic Optical Process
-            </div>
-
-          </div>
-
-
-          <!-- Slide 2 -->
+          <!-- Image 1 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/quantum1.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/quantum5.jpg"
+                   alt="Quantum Random Number Generation using Photonic Optical Process"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Quantum random number generation.
+
+              Quantum Random Number Generation using
+              Photonic Optical Process.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 3 -->
+          <!-- Image 2 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/quantum2.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/quantum1.jpg"
+                   alt="Quantum random number generation"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Quantum random number generation.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 4 -->
+          <!-- Image 3 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/quantum3.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/quantum2.jpg"
+                   alt="Quantum random number generation"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Quantum random number generation.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 5 -->
+          <!-- Image 4 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/quantum4.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/quantum3.jpg"
+                   alt="Quantum random number generation"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Quantum random number generation.
+
             </div>
 
           </div>
+
+
+          <!-- Image 5 -->
+
+          <div class="area-slide">
+
+            <div class="area-image">
+
+              <img src="Images/Research Page/quantum4.jpg"
+                   alt="Quantum random number generation"
+                   loading="lazy">
+
+            </div>
+
+            <div class="area-slide-caption">
+
+              Quantum random number generation.
+
+            </div>
+
+          </div>
+
 
         </div>
 
+
+        <!-- Navigation Buttons -->
 
         <button class="area-slider-btn prev"
-                aria-label="Previous">‹</button>
+                type="button"
+                aria-label="Previous image"
+                hidden>‹</button>
 
         <button class="area-slider-btn next"
-                aria-label="Next">›</button>
-
-
-        <!-- Five navigation dots -->
-
-        <div class="area-slider-dots">
-
-          <span class="area-dot active" data-index="0"></span>
-          <span class="area-dot" data-index="1"></span>
-          <span class="area-dot" data-index="2"></span>
-          <span class="area-dot" data-index="3"></span>
-          <span class="area-dot" data-index="4"></span>
-
-        </div>
+                type="button"
+                aria-label="Next image"
+                hidden>›</button>
 
       </div>
+
 
 
       <!-- Related Publications -->
@@ -523,7 +688,9 @@
         <h4>Related Publications</h4>
 
         <ul>
+
           <li>Publications to be added.</li>
+
         </ul>
 
       </div>
@@ -532,9 +699,10 @@
 
 
 
-    <!-- ======================================= -->
-    <!-- 3. On-Chip LiDAR                        -->
-    <!-- ======================================= -->
+
+    <!-- =========================================
+         3. On-Chip LiDAR
+    ========================================= -->
 
     <div class="research-area" id="lidar">
 
@@ -542,90 +710,120 @@
         On-Chip LiDAR
       </h2>
 
+
       <div class="area-slider" data-slider="lidar">
 
         <div class="area-slides">
 
 
-          <!-- Slide 1 -->
+          <!-- Image 1 -->
 
-          <div class="area-slide active">
+          <div class="area-slide">
 
-            <img src="Images/Research Page/lidar1.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/lidar1.jpg"
+                   alt="Silicon photonic optical phased array"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Silicon-on-insulator optical phased array with
-              48 linearly apodized grating antennas for on-chip LiDAR.
+              48 linearly apodized grating antennas for
+              on-chip LiDAR.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 2 -->
+          <!-- Image 2 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/lidar2.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/lidar2.jpg"
+                   alt="Optical antenna radiation pattern"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              3D radiation pattern, single-antenna transmission over
-              1500–1700 nm, and azimuth/elevation beam cuts.
+
+              3D radiation pattern, single-antenna transmission
+              over 1500–1700 nm, and azimuth/elevation beam cuts.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 3 -->
+          <!-- Image 3 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/lidar3.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/lidar3.jpg"
+                   alt="Optical phased array beam steering"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Continuous beam steering over 62° field of view
-              at 1550 nm with sidelobe suppression exceeding 85 dB.
+              at 1550 nm with sidelobe suppression exceeding
+              85 dB.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 4 -->
+          <!-- Image 4 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/lidar4.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/lidar4.jpg"
+                   alt="Electrical beam steering"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Main-lobe angle vs. voltage — electrical steering
-              across azimuth and elevation with tunable phase shifters.
+              across azimuth and elevation with tunable
+              phase shifters.
+
             </div>
 
           </div>
+
 
         </div>
 
+
+        <!-- Navigation Buttons -->
 
         <button class="area-slider-btn prev"
-                aria-label="Previous">‹</button>
+                type="button"
+                aria-label="Previous image"
+                hidden>‹</button>
 
         <button class="area-slider-btn next"
-                aria-label="Next">›</button>
-
-
-        <div class="area-slider-dots">
-
-          <span class="area-dot active" data-index="0"></span>
-          <span class="area-dot" data-index="1"></span>
-          <span class="area-dot" data-index="2"></span>
-          <span class="area-dot" data-index="3"></span>
-
-        </div>
+                type="button"
+                aria-label="Next image"
+                hidden>›</button>
 
       </div>
+
 
 
       <!-- Related Publications -->
@@ -637,9 +835,12 @@
         <ul>
 
           <li>
+
             MS Hossain, MJ Hossain,
-            <em>"Silicon Photonic Optical Phased Array with Apodized Grating Antennas for On-Chip LiDAR"</em>,
+            <em>"Silicon Photonic Optical Phased Array
+            with Apodized Grating Antennas for On-Chip LiDAR"</em>,
             IEEE Photonics Conference (IPC) 2026.
+
           </li>
 
         </ul>
@@ -650,9 +851,10 @@
 
 
 
-    <!-- ======================================= -->
-    <!-- 4. Signal Processing / Manipulation     -->
-    <!-- ======================================= -->
+
+    <!-- =========================================
+         4. Signal Processing / Manipulation
+    ========================================= -->
 
     <div class="research-area" id="signal">
 
@@ -660,93 +862,121 @@
         Signal Processing / Manipulation using PIC
       </h2>
 
+
       <div class="area-slider" data-slider="signal">
 
         <div class="area-slides">
 
 
-          <!-- Slide 1 -->
+          <!-- Image 1 -->
 
-          <div class="area-slide active">
+          <div class="area-slide">
 
-            <img src="Images/Research Page/signal1.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/signal1.jpg"
+                   alt="Silicon nitride arrayed waveguide grating"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              1×13 channel Si₃N₄ arrayed waveguide grating (AWG)
-              fabricated on a 300 mm silicon photonics platform.
+
+              1×13 channel Si₃N₄ arrayed waveguide grating
+              (AWG) fabricated on a 300 mm silicon photonics
+              platform.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 2 -->
+          <!-- Image 2 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/signal2.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/signal2.jpg"
+                   alt="Arrayed waveguide grating operating principle"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              AWG operating principle — wavelength-dependent path
-              length differences separate input channels at the
-              output focal plane.
+
+              AWG operating principle — wavelength-dependent
+              path length differences separate input channels
+              at the output focal plane.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 3 -->
+          <!-- Image 3 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/signal3.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/signal3.jpg"
+                   alt="Measured AWG transmission"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Measured transmission across C+L bands (1500–1620 nm)
-              — 0.92 dB insertion loss, –37.5 dB crosstalk,
-              20 nm FSR.
+
+              Measured transmission across C+L bands
+              (1500–1620 nm) — 0.92 dB insertion loss,
+              –37.5 dB crosstalk, 20 nm FSR.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 4 -->
+          <!-- Image 4 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/signal4.jpg"
-                 alt="">
+            <div class="area-image">
+
+              <img src="Images/Research Page/signal4.jpg"
+                   alt="4-bit photonic analog-to-digital converter"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               4-bit photonic analog-to-digital converter —
               cascaded MZI arms with distinct lengths give
               direct binary encoding.
+
             </div>
 
           </div>
 
+
         </div>
 
+
+        <!-- Navigation Buttons -->
 
         <button class="area-slider-btn prev"
-                aria-label="Previous">‹</button>
+                type="button"
+                aria-label="Previous image"
+                hidden>‹</button>
 
         <button class="area-slider-btn next"
-                aria-label="Next">›</button>
-
-
-        <div class="area-slider-dots">
-
-          <span class="area-dot active" data-index="0"></span>
-          <span class="area-dot" data-index="1"></span>
-          <span class="area-dot" data-index="2"></span>
-          <span class="area-dot" data-index="3"></span>
-
-        </div>
+                type="button"
+                aria-label="Next image"
+                hidden>›</button>
 
       </div>
+
 
 
       <!-- Related Publications -->
@@ -758,15 +988,23 @@
         <ul>
 
           <li>
+
             MS Hossain, MJ Hossain,
-            <em>"4-bit Photonic Analog-to-Digital Converter on a 300 mm Silicon Photonics Platform"</em>,
+            <em>"4-bit Photonic Analog-to-Digital Converter
+            on a 300 mm Silicon Photonics Platform"</em>,
             IEEE Photonics Conference (IPC) 2026.
+
           </li>
 
           <li>
-            MJ Hossain, JA Mann, A Dikshit, J Wallner, GJ Leake, CV Baiocco,
-            <em>"Low-Loss, Low-Crosstalk Arrayed Waveguide Grating on a 300 mm Silicon Photonics Platform"</em>,
-            IEEE Photonics Technology Letters, vol. 38, no. 10, 15 May 2026.
+
+            MJ Hossain, JA Mann, A Dikshit, J Wallner,
+            GJ Leake, CV Baiocco,
+            <em>"Low-Loss, Low-Crosstalk Arrayed Waveguide
+            Grating on a 300 mm Silicon Photonics Platform"</em>,
+            IEEE Photonics Technology Letters,
+            vol. 38, no. 10, 15 May 2026.
+
           </li>
 
         </ul>
@@ -777,9 +1015,10 @@
 
 
 
-    <!-- ======================================= -->
-    <!-- 5. Integrated Photonics Devices         -->
-    <!-- ======================================= -->
+
+    <!-- =========================================
+         5. Integrated Photonics Devices
+    ========================================= -->
 
     <div class="research-area" id="devices">
 
@@ -787,106 +1026,142 @@
         Integrated Photonics Devices
       </h2>
 
+
       <div class="area-slider" data-slider="devices">
 
         <div class="area-slides">
 
 
-          <!-- Slide 1 -->
+          <!-- Image 1 -->
 
-          <div class="area-slide active">
+          <div class="area-slide">
 
-            <img src="Images/Research Page/device1.jpg"
-                 alt="Photonic wire bonding for fiber array integration">
+            <div class="area-image">
+
+              <img src="Images/Research Page/device1.jpg"
+                   alt="Photonic wire bonding for fiber array integration"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Photonic wire bonding (PWB) for fiber array integration.
+
+              Photonic wire bonding (PWB) for fiber
+              array integration.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 2 -->
+          <!-- Image 2 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/device2.jpg"
-                 alt="Experimental and simulated losses of PWB samples">
+            <div class="area-image">
+
+              <img src="Images/Research Page/device2.jpg"
+                   alt="Experimental and simulated losses of PWB samples"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Experimental and simulated losses of the PWB samples.
+
+              Experimental and simulated losses
+              of the PWB samples.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 3 -->
+          <!-- Image 3 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/device3.jpg"
-                 alt="Recycle Carrier Mach-Zehnder Modulator on Thin-Film Lithium Niobate">
+            <div class="area-image">
+
+              <img src="Images/Research Page/device3.jpg"
+                   alt="Recycle Carrier Mach-Zehnder Modulator on Thin-Film Lithium Niobate"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Recycle Carrier Mach-Zehnder Modulator on
               Thin-Film Lithium Niobate.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 4 -->
+          <!-- Image 4 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/device4.jpg"
-                 alt="Bilayer Inverse Taper on Thin-Film Lithium Niobate">
+            <div class="area-image">
+
+              <img src="Images/Research Page/device4.jpg"
+                   alt="Bilayer Inverse Taper on Thin-Film Lithium Niobate"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
-              Bilayer Inverse Taper on Thin-Film Lithium Niobate.
+
+              Bilayer Inverse Taper on
+              Thin-Film Lithium Niobate.
+
             </div>
 
           </div>
 
 
-          <!-- Slide 5 -->
+          <!-- Image 5 -->
 
           <div class="area-slide">
 
-            <img src="Images/Research Page/device5.jpg"
-                 alt="Inverse taper characteristics">
+            <div class="area-image">
+
+              <img src="Images/Research Page/device5.jpg"
+                   alt="Inverse taper characteristics"
+                   loading="lazy">
+
+            </div>
 
             <div class="area-slide-caption">
+
               Inverse taper characteristics:
               (a) coupling loss vs. taper input width <em>w</em>,
               (b) coupling loss vs. taper length,
               (c) coupling loss vs. taper length ratio γ,
               and (d) coupling loss vs. exponent <em>m</em>.
+
             </div>
 
           </div>
 
+
         </div>
 
+
+        <!-- Navigation Buttons -->
 
         <button class="area-slider-btn prev"
-                aria-label="Previous">‹</button>
+                type="button"
+                aria-label="Previous image"
+                hidden>‹</button>
 
         <button class="area-slider-btn next"
-                aria-label="Next">›</button>
-
-
-        <div class="area-slider-dots">
-
-          <span class="area-dot active" data-index="0"></span>
-          <span class="area-dot" data-index="1"></span>
-          <span class="area-dot" data-index="2"></span>
-          <span class="area-dot" data-index="3"></span>
-          <span class="area-dot" data-index="4"></span>
-
-        </div>
+                type="button"
+                aria-label="Next image"
+                hidden>›</button>
 
       </div>
+
 
 
       <!-- Related Publications -->
@@ -898,29 +1173,41 @@
         <ul>
 
           <li>
+
             M. O. F. Rasel, Y. Kabra, P. Yao, M. J. Hossain,
             S. Shi, T. Creazzo, M. R. Konkol, C. J. Cullen,
             V. Deenadayalan, C. Newkirk, M. Ciminelli,
             S. Preble, and D. W. Prather,
-            <em>"Characterization Studies of Photonic Wire Bonding for Fiber Array Integration,"</em>
-            Optics Express, vol. 34, no. 6, p. 11513, Mar. 2026.
+            <em>"Characterization Studies of Photonic Wire
+            Bonding for Fiber Array Integration,"</em>
+            Optics Express, vol. 34, no. 6,
+            p. 11513, Mar. 2026.
+
           </li>
 
           <li>
+
             X. Zhu, J. Hossain, J. Arnold, J. Zhang, R. Xue,
             C. Cullen, S. Shi, P. Yao, T. Creazzo,
             J. Murakowski, and D. Prather,
-            <em>"Simulation and Design of Recycle Carrier Mach-Zehnder Modulator on Thin Film Lithium Niobate,"</em>
-            Physics and Simulation of Optoelectronic Devices XXXIV,
-            p. 11, Mar. 2026.
+            <em>"Simulation and Design of Recycle Carrier
+            Mach-Zehnder Modulator on Thin Film Lithium
+            Niobate,"</em>
+            Physics and Simulation of Optoelectronic Devices
+            XXXIV, p. 11, Mar. 2026.
+
           </li>
 
           <li>
+
             R. Xue, J. Hossain, J. Arnold, J. Zhang, X. Zhu,
             M. Moller de Freitas, C. J. Cullen, S. Shi,
             P. Yao, T. Creazzo, and D. W. Prather,
-            <em>"Efficient Mode Conversion at 1064 nm via Bilayer Inverse Taper on Thin-Film Lithium Niobate,"</em>
+            <em>"Efficient Mode Conversion at 1064 nm via
+            Bilayer Inverse Taper on Thin-Film Lithium
+            Niobate,"</em>
             arXiv:2608.00833 [physics.optics], Aug. 2026.
+
           </li>
 
         </ul>
@@ -929,115 +1216,159 @@
 
     </div>
 
+
   </div>
+
 </section>
 
 
 
-<!-- ======================================= -->
-<!-- JavaScript                              -->
-<!-- ======================================= -->
+
+<!-- =========================================
+     Main Website JavaScript
+========================================= -->
 
 <script src="js/script.js"></script>
 
+
+
+<!-- =========================================
+     Research Carousel JavaScript
+========================================= -->
+
 <script>
 
-// Initialize every area slider independently
+(function () {
 
-(function(){
+  document.querySelectorAll('.area-slider').forEach(function (slider) {
 
-  document.querySelectorAll('.area-slider').forEach(function(slider){
+    const track = slider.querySelector('.area-slides');
 
     const slides = slider.querySelectorAll('.area-slide');
-    const dots = slider.querySelectorAll('.area-dot');
 
     const prev = slider.querySelector('.area-slider-btn.prev');
+
     const next = slider.querySelector('.area-slider-btn.next');
 
-    if (!slides.length) return;
 
-    let current = 0;
-    let timer;
+    if (!track || !slides.length || !prev || !next) {
+      return;
+    }
 
 
-    function show(i){
+    /* Calculate Width of One Card + Gap */
 
-      current = (i + slides.length) % slides.length;
+    function getScrollStep() {
 
-      slides.forEach(s => s.classList.remove('active'));
-      dots.forEach(d => d.classList.remove('active'));
+      const cardWidth = slides[0].getBoundingClientRect().width;
 
-      slides[current].classList.add('active');
+      const trackStyle = window.getComputedStyle(track);
 
-      if (dots[current]) {
-        dots[current].classList.add('active');
-      }
+      const gap = parseFloat(trackStyle.columnGap) || 0;
+
+      return cardWidth + gap;
 
     }
 
 
-    function goNext(){
-      show(current + 1);
-    }
+    /* Automatically Show or Hide Navigation */
+
+    function updateButtons() {
+
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      const hasOverflow = maxScroll > 2;
 
 
-    function goPrev(){
-      show(current - 1);
-    }
+      /* Hide Both Arrows if All Images Fit */
+
+      prev.hidden = !hasOverflow;
+
+      next.hidden = !hasOverflow;
 
 
-    function restart(){
+      /* Disable Left Arrow at Beginning */
 
-      clearInterval(timer);
-
-      timer = setInterval(goNext, 5000);
-
-    }
+      prev.disabled = track.scrollLeft <= 2;
 
 
-    if (next) {
+      /* Disable Right Arrow at End */
 
-      next.addEventListener('click', () => {
-
-        goNext();
-        restart();
-
-      });
+      next.disabled = track.scrollLeft >= maxScroll - 2;
 
     }
 
 
-    if (prev) {
+    /* Previous Image */
 
-      prev.addEventListener('click', () => {
+    prev.addEventListener('click', function () {
 
-        goPrev();
-        restart();
+      track.scrollBy({
 
-      });
+        left: -getScrollStep(),
 
-    }
-
-
-    dots.forEach((d, i) => {
-
-      d.addEventListener('click', () => {
-
-        show(i);
-        restart();
+        behavior: 'smooth'
 
       });
 
     });
 
 
-    restart();
+    /* Next Image */
+
+    next.addEventListener('click', function () {
+
+      track.scrollBy({
+
+        left: getScrollStep(),
+
+        behavior: 'smooth'
+
+      });
+
+    });
+
+
+    /* Update Buttons During Scrolling */
+
+    track.addEventListener('scroll', updateButtons, {
+
+      passive: true
+
+    });
+
+
+    /* Update Layout When Window Resizes */
+
+    window.addEventListener('resize', updateButtons);
+
+
+    /* Observe Carousel Size Changes */
+
+    if ('ResizeObserver' in window) {
+
+      const observer = new ResizeObserver(updateButtons);
+
+      observer.observe(track);
+
+    }
+
+
+    /* Initialize Navigation */
+
+    updateButtons();
+
+
+    /* Update After Images Load */
+
+    window.addEventListener('load', updateButtons);
 
   });
 
 })();
 
 </script>
+
 
 </body>
 </html>
